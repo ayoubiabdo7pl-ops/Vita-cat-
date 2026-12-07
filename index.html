@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vita Cat</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101010;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #191919;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid #ffdf00;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: bold;
+  color: #ffdf00;
+}
+
+header span {
+  font-size: 13px;
+  color: #aaa;
+}
+
+nav {
+  display: flex;
+  justify-content: space-around;
+  padding: 15px 5px;
+  background: #191919;
+}
+
+nav button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+nav button.active {
+  color: #ffdf00;
+}
+
+main {
+  padding: 15px;
+}
+
+.welcome {
+  background: linear-gradient(135deg, #292300, #171717);
+  border: 1px solid #ffdf00;
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+}
+
+.welcome h2 {
+  color: #ffdf00;
+}
+
+.card {
+  background: #202020;
+  border-radius: 14px;
+  padding: 15px;
+  margin-top: 18px;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #ffdf00;
+  color: #111;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.video {
+  margin-top: 12px;
+  height: 230px;
+  border-radius: 12px;
+  background: #292929;
+  display: grid;
+  place-items: center;
+  color: #ffdf00;
+  font-size: 45px;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 15px;
+}
+
+.actions button {
+  border: none;
+  background: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.yellow {
+  color: #ffdf00;
+}
+
+footer {
+  text-align: center;
+  padding: 22px;
+  color: #888;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">V</div>
+  <strong>Vita Cat</strong>
+  <span>منصتك الاجتماعية</span>
+</header>
+
+<nav>
+  <button class="active" onclick="showPage('home',this)">الرئيسية</button>
+  <button onclick="showPage('discover',this)">اكتشف</button>
+  <button onclick="showPage('channels',this)">القنوات</button>
+  <button onclick="showPage('profile',this)">حسابي</button>
+</nav>
+
+<main id="content">
+
+<section id="home">
+  <div class="welcome">
+    <h2>أهلاً بك في Vita Cat 💛</h2>
+    <p>شارك إبداعك واكتشف محتوى جديداً.</p>
+    <p class="yellow">مجتمعك يبدأ من هنا!</p>
+  </div>
+
+  <div class="card">
+    <div class="account">
+      <div class="avatar">V</div>
+      <strong>Vita Cat</strong>
+    </div>
+
+    <div class="video">▶</div>
+
+    <div class="actions">
+      <button onclick="like(this)">♡ إعجاب</button>
+      <button onclick="comment()">💬 تعليق</button>
+      <button onclick="share()">↗ مشاركة</button>
+    </div>
+  </div>
+</section>
+
+<section id="discover" hidden>
+  <div class="welcome">
+    <h2>اكتشف المحتوى</h2>
+    <p>اكتشف قنوات ومبدعين جدد.</p>
+  </div>
+</section>
+
+<section id="channels" hidden>
+  <div class="welcome">
+    <h2>القنوات</h2>
+    <p>مكان لدعم المبدعين والقنوات الصغيرة.</p>
+  </div>
+</section>
+
+<section id="profile" hidden>
+  <div class="welcome">
+    <div class="avatar" style="margin:auto">V</div>
+    <h2>حسابي</h2>
+    <p>مرحباً بك في ملفك الشخصي.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Vita Cat © 2026
+  <p>شارك • تفاعل • أبدع</p>
+</footer>
+
+<script>
+function showPage(id, button) {
+  document.querySelectorAll('main section').forEach(s => {
+    s.hidden = true;
+  });
+
+  document.getElementById(id).hidden = false;
+
+  document.querySelectorAll('nav button').forEach(b => {
+    b.classList.remove('active');
+  });
+
+  button.classList.add('active');
+}
+
+function like(button) {
+  button.classList.toggle('yellow');
+  button.textContent =
+    button.classList.contains('yellow')
+    ? '♥ أعجبني'
+    : '♡ إعجاب';
+}
+
+function comment() {
+  alert('قسم التعليقات قيد التطوير');
+}
+
+function share() {
+  if (navigator.share) {
+    navigator.share({
+      title: 'Vita Cat',
+      text: 'اكتشف Vita Cat!'
+    });
+  } else {
+    alert('مشاركة Vita Cat');
+  }
+}
+</script>
+
+</body>
+</html>
