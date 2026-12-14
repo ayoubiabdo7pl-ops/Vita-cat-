@@ -228,8 +228,21 @@ function like(button) {
     : '♡ إعجاب';
 }
 
+
 function comment() {
-  alert('قسم التعليقات قيد التطوير');
+    const text = prompt("اكتب تعليقك على Vita Cat:");
+
+    if (!text || !text.trim()) return;
+
+    const item = document.createElement("p");
+    item.textContent = "💬 " + text.trim();
+    item.style.cssText = "background:#303030;color:white;padding:12px;border-radius:10px;margin-top:10px;";
+
+    const actions = document.querySelector("#home .actions");
+    actions.before(item);
+}
+
+  alert(
 }
 
 function share() {
